@@ -1,0 +1,50 @@
+#To-Do List 
+
+list = []  # Boş Liste
+
+
+#Listeye Kullanıcıdan Görev Ekleme Fonksiyonu
+def görevekle(): 
+    görev = input("Lütfen Yapılacak Görevi Giriniz: ") #Kullanıcıdan Veri Alma
+    list.append(görev) #Kullanıcıdan Alınan Veriyi Listeye Ekleme
+    print(f'"{görev}" görevi listeye eklendi.') #Kullanıcıya Görev Eklendi Mesajı Verme
+
+
+#Listeyi Gösterme Fonksiyonu
+def görevgöster():
+    if not list: #Verinin Boş Olup Olmadığını Kontrol Etme
+        print("Yapılacak görev bulunmamaktadır.")
+    else:
+        print("Yapılcak Görevler:") #Eğer Dolu İse Görevleri Listeleme
+        for i in list: #For Döngüsü İle Listeyi Alt Alta Yazdırma
+            print(f"{list.index(i)+1}.{i}") #İndex Numarası ile Birlikte Görevleri Listeleme
+
+
+#Listeden Görev Silme Fonksiyonu
+def görevsil():
+    if not list: #Verinin Boş Olup Olmadığını Kontrol Etme
+        print("Yapılacak görev bulunmamaktadır.")
+    else:
+        görev = input("Silmek istediğiniz görevi giriniz Ya da başındaki numarayı giriniz: ") #Kullanıcıdan Silinecek Görevi Alma
+        list.pop(int(görev)-1) #Kullanıcıdan Alınan Veriyi Listeden Silme ve İndex Numarasına Göre Silme
+        print("Görev silindi.")
+
+#Listeden İşlem Yapılması İçin Döngü
+while True:
+    işlem = int(input("Lütfen Yapmak İstediğiniz İşlemi Seçiniz:\n1-Görev Ekle\n2-Görev Göster\n3-Görev Sil\n4-Çıkış\n")) #Kullanıcıdan İşlem Seçimi Alma
+    #Kullanıcıdan Alınan İşleme Göre Fonksiyonları Çalıştırma
+
+    if işlem == 1: 
+        görev = görevekle()
+    elif işlem == 2:
+        görev = görevgöster()
+    elif işlem == 3:
+        görev = görevsil()
+    elif işlem == 4:
+        print("Çıkış Yapıldı.")
+        break # Döngüden Çıkış
+    else:
+        print("Geçersiz İşlem. Lütfen Tekrar Deneyiniz.")
+        continue #Geçersiz İşlemde Döngüye Devam Etme
+
+
